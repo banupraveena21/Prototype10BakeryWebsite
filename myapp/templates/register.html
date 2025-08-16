@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block styles%}
+<style>
+
+ .bg-orange {
+        background-color: #e97c30;
+    }
+
+    .text-orange {
+        color: #e97c30;
+    }
+
+    .border-orange {
+        border: 2px solid #e97c30 !important;
+    }
+
+</style>
+
+{% endblock %}
+
+
+
+{% block content %}
+<div class="container my-5">
+    <!-- Tab Headers -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-8">
+            <div class="d-flex">
+                <div class="flex-fill text-center py-3 border border-orange fw-bold text-orange">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                </div>
+                <div class="flex-fill text-center py-3 bg-orange text-white fw-bold" style="clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);">
+                    <i class="bi bi-person-fill-add me-2"></i>Register
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Form and Image -->
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <form method="POST" action="{% url 'register' %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-bold">Username</label>
+                    <input type="text" class="form-control" id="username" name="username" placeholder="Enter Your Username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-bold">E-Mail</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="Enter Your E-Mail" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password1" class="form-label fw-bold">Password</label>
+                    <input type="password" class="form-control" id="password1" name="password1" placeholder="Enter Your Password" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password2" class="form-label fw-bold">Confirm Password</label>
+                    <input type="password" class="form-control" id="password2" name="password2" placeholder="Confirm Password" required>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-warning text-white fw-bold rounded-pill">Register</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Cake Image -->
+        <div class="col-md-5 d-flex justify-content-center align-items-center">
+            <img src="{% static 'images/logincake.png' %}" alt="Register Cake" class="img-fluid rounded-4 shadow" style="transform: rotate(-10deg); max-height: 350px;">
+        </div>
+    </div>
+</div>
+
+{% endblock %}

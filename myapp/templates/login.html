@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Heading: Login | Register -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-8">
+            <div class="d-flex">
+                <div class="flex-fill text-center py-3 bg-orange text-white fw-bold fs-2" style="clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%); background-color: #e67300;">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                </div>
+                <div class="flex-fill text-center py-3 border border-orange fw-bold text-orange fs-2" style="background-color: white; color: #e67300;">
+                    <i class="bi bi-person-fill-add me-2"></i>Register
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Form and Image -->
+    <div class="row justify-content-center ">
+        <div class="col-md-5">
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-bold fs-4">E-Mail</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="Enter Your E-Mail" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-bold fs-4">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Enter Your Password" required>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-warning text-white fw-bold rounded-pill fs-2">Login</button>
+                </div>
+                <div class="mt-3">
+                    <a href="#" class="text-decoration-none fs-4"  style="color: #e67300;">Lost Your Password?</a><br>
+                    <a href="{% url 'register' %}" class="text-decoration-none text-dark fs-4">Don't Have an Account? <span style="color: #e67300;">Register</span></a>
+                </div>
+            </form>
+        </div>
+        <div class="col-md-5 d-flex justify-content-center align-items-center">
+            <img src="{% static 'images/logincake.png' %}" alt="Login Cake" class="img-fluid rounded-4 shadow" style="transform: rotate(-5deg); max-height: 350px;">
+        </div>
+    </div>
+</div>
+{% endblock %}

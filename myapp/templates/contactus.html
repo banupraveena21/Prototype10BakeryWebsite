@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block styles %}
+
+<style>
+
+   .btn-custom {
+            background-color: #f5c518;
+            color: black;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+        }
+        .btn-custom:hover {
+            background-color: #e0b400;
+        }
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Contact Us Form -->
+<section class="py-5" style="background-color: #fff4e6;">
+  <div class="container text-center">
+    <h2 class="text-uppercase fw-bolder" style="color: #ea7c2d;">Send Us a Message</h2>
+    <p class="fs-4 fw-bold">You can also use the form below to contact us directly. Our team will get back to you within 24 hours.</p>
+  </div>
+
+ <div class="container form-section">
+    <div class="row align-items-center">
+        <!-- Left Side: Contact Form -->
+        <div class="col-md-6">
+            
+            <form method="POST" action="">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name*</label>
+                    <input type="text" name="name" class="form-control" id="name" placeholder="Your full name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">E Mail*</label>
+                    <input type="email" name="email" class="form-control" id="email" placeholder="Your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Phone Number*</label>
+                    <input type="tel" name="phone" class="form-control" id="phone" placeholder="Your phone number" required>
+                </div>
+                <div class="mb-3">
+                    <label for="subject" class="form-label">Subject*</label>
+                    <input type="text" name="subject" class="form-control" id="subject" placeholder="Subject" required>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message*</label>
+                    <textarea name="message" class="form-control" id="message" rows="4" placeholder="Your message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-custom w-100">SEND MESSAGE</button>
+            </form>
+        </div>
+
+        <!-- Right Side: Image -->
+        <div class="col-md-6 text-center mt-5 mt-md-0">
+            <img src="{% static 'images/contact1.png' %}" alt="Contact Us Illustration" class="img-fluid" style="max-height: 500px;">
+        </div>
+    </div>
+</div>
+</section>
+
+
+
+
+<!-- OUR BRANCHES SECTION -->
+ <section class="py-5" style="background-color: #fff4e6;">
+  <div class="container">
+    <h2 class="text-center fw-bolder mb-5 fs-1" style="color: #f5c518;">OUR BRANCHES ACROSS TAMIL NADU</h2>
+    
+    <div class="row align-items-center">
+      <!-- Left: Image -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <img src="{% static 'images/contactbranches.png' %}" class="img-fluid rounded w-100" alt="Cherii Bakery Interior">
+      </div>
+
+      <!-- Right: Branch Addresses -->
+      <div class="col-md-6">
+        <div class="ps-md-4 fs-3">
+          <p><strong>Chennai<br>No. 45, Anna Salai, T. Nagar, Chennai – 600017</strong></p>
+          <p><strong>Coimbatore<br>12, DB Road, RS Puram, Coimbatore – 641002</strong></p>
+          <p><strong>Madurai<br>28, KK Nagar Main Road, Madurai – 625020</strong></p>
+          <p><strong>Tiruchirappalli (Trichy)<br>7, Salai Road, Thillai Nagar, Trichy – 620018</strong></p>
+          <p><strong>Salem<br>15, Five Roads, Fairlands, Salem – 636016</strong></p>
+          <p><strong>Tirunelveli<br>11, South Bypass Road, Palayamkottai, Tirunelveli – 627002</strong></p>
+          <p><strong>Erode<br>9, Brough Road, Erode – 638001</strong></p>
+          <p><strong>Vellore<br>14, Katpadi Road, Gandhi Nagar, Vellore – 632006</strong></p>
+          <p><strong>Thoothukudi (Tuticorin)<br>6, Beach Road, Tuticorin – 628001</strong></p>
+          <p><strong>Thanjavur<br>10, Medical College Road, Thanjavur – 613004</strong></p>
+          <p><strong>Dindigul<br>4, GTN Road, Dindigul – 624005</strong></p>
+          <p><strong>Kanchipuram<br>3, Ekambaranathar Sannathi Street, Kanchipuram – 631502</strong></p>
+          <p><strong>Karur<br>22, Kovai Road, Karur – 639002</strong></p>
+          <p><strong>Nagercoil<br>16, Cape Road, Vadasery, Nagercoil – 629001</strong></p>
+          <p><strong>Cuddalore<br>8, Beach Road, Cuddalore – 607001</strong></p>
+          <p><strong>Villupuram<br>19, Tindivanam Road, Villupuram – 605602</strong></p>
+          <p><strong>Namakkal<br>5, Salem Road, Namakkal – 637001</strong></p>
+          <p><strong>Tiruppur<br>20, Avinashi Road, Tiruppur – 641603</strong></p>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

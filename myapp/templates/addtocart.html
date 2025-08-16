@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Your Cart</h2>
+
+    {% if cart %}
+        <div class="row">
+            {% for item in cart %}
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="{{ item.product.image.url }}" class="card-img-top" alt="{{ item.product.name }}" style="max-height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ item.product.name }}</h5>
+                            <p class="card-text">
+                                <strong>Weight:</strong> {{ item.weight }}<br>
+                                <strong>Quantity:</strong> {{ item.quantity }}<br>
+                                <strong>Unit Price:</strong> ₹{{ item.unit_price|floatformat:2 }}<br>
+                                <strong>Total:</strong> ₹{{ item.total_price|floatformat:2 }}
+                            </p>
+                            <form method="POST" action="{% url 'remove_from_cart' forloop.counter0 %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="text-end mt-4">
+            <h4 class="text-success">Grand Total: ₹{{ grand_total|floatformat:2 }}</h4>
+        </div>
+    {% else %}
+        <div class="alert alert-warning" role="alert">
+            Your cart is empty.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

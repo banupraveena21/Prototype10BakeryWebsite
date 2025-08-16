@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center fw-bold fs-1" style="color: #e67300;">{{ category.name }}</h2>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        {% for product in products %}
+        <div class="col">
+            <div class="card h-100 shadow-sm"> <a href="{% url 'product_detail' product.id %}" style="color: black; text-decoration: none;">
+                <img src="{{ product.image.url }}" class="card-img-top w-100 h-100" alt="{{ product.name }}" style="height: 220px; object-fit: cover;">
+                <div class="card-body text-center" style="background-color: #fcebb4;">
+                    <h5 class="card-title fw-bold fs-1 ">{{ product.name }}</h5>
+                    <p class="card-text mb-1 fs-3"><strong>From: ₹{{ product.price }} <span style="font-size: 0.85rem;">PER KG</span></strong></p>
+           </a>     </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No products found in this category.</p>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-5 mb-5">
+        <a href="{% url 'products' %}" class="btn btn-secondary">Back to Products</a>
+    </div>
+</div>
+
+
+ <div class="text-center" style="background-color: #fff4eb;">
+        <img src="{% static 'images/rangoli.png' %}" alt="rangoli" class="img-fluid rounded-1">
+    </div>
+
+{% endblock %}

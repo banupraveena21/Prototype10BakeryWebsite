@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h1 class="fw-bolder text-center mt-5"  style="color: #e67300;">OUR PRODUCTS</h1>
+<div class="container mt-4">
+    <div class="row">
+        {% for category in categories %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm" style="background-color: #fcebb4;">
+                <img src="{{ category.image.url }}" class="card-img-top" alt="{{ category.name }}">
+                <div class="card-body text-center">
+                    <h5 class="card-title fw-bold fs-1">{{ category.name }}</h5>
+                    <p class="card-text fw-bold fs-3">{{ category.number_of_types }} TYPES</p>
+                    <a href="{% url 'category_detail' category.id %}" class="btn btn-warning">View Products</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+ <div class="text-center" style="background-color: #fff4eb;">
+        <img src="{% static 'images/rangoli.png' %}" alt="rangoli" class="img-fluid rounded-1">
+    </div>
+{% endblock %}
